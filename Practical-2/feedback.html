@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Feedback</title>
+</head>
+
+<body>
+
+    <header>
+        <h1 align="center">Student Feedback Form</h1>
+        <hr>
+        <p align="center">We value your feedback and suggestions.</p>
+    </header>
+
+    <br>
+
+    <main>
+
+        <form>
+
+            <fieldset>
+                <legend><h2>Feedback Details</h2></legend>
+
+                <p>
+                    <label>Name:</label><br>
+                    <input type="text"
+                           name="name"
+                           placeholder="Enter your name"
+                           required>
+                </p>
+
+                <p>
+                    <label>Enrollment Number:</label><br>
+                    <input type="text"
+                           name="enrollment"
+                           placeholder="Enter enrollment number"
+                           required>
+                </p>
+
+                <p>
+                    <label>Department:</label><br>
+                    <select name="department">
+                        <option>Select Department</option>
+                        <option>Computer Science</option>
+                        <option>Information Technology</option>
+                        <option>Artificial Intelligence</option>
+                        <option>Mechanical Engineering</option>
+                        <option>Civil Engineering</option>
+                        <option>Electrical Engineering</option>
+                    </select>
+                </p>
+
+                <p>
+                    <label>Rating:</label><br>
+                    <input type="radio" name="rating"> Excellent
+                    <input type="radio" name="rating"> Good
+                    <input type="radio" name="rating"> Average
+                    <input type="radio" name="rating"> Poor
+                </p>
+
+                <p>
+                    <label>Your Feedback:</label><br>
+                    <textarea name="feedback"
+                              rows="6"
+                              cols="40"
+                              placeholder="Write your feedback here..."
+                              required></textarea>
+                </p>
+
+                <p align="center">
+                    <input type="submit" value="Submit Feedback">
+                    <input type="reset" value="Reset">
+                </p>
+
+            </fieldset>
+
+        </form>
+
+    </main>
+
+    <br>
+
+    <hr>
+
+    <footer>
+
+        <p align="center">
+            <a href="page.html">Back to Home</a>
+        </p>
+
+        <p align="center">
+            Student Portal &copy; 2026
+        </p>
+
+    </footer>
+
+</body>
+</html>

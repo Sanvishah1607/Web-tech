@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Registration</title>
+</head>
+
+<body>
+
+    <header>
+        <h1 align="center">Student Registration</h1>
+        <hr>
+        <p align="center">Please fill in the details to register</p>
+    </header>
+
+    <main>
+
+        <form>
+
+            <fieldset>
+                <legend><h2>Personal Details</h2></legend>
+
+                <p>
+                    <label>Full Name:</label><br>
+                    <input type="text" name="fullname" placeholder="Enter your full name">
+                </p>
+
+                <p>
+                    <label>Email:</label><br>
+                    <input type="email" name="email" placeholder="Enter your email">
+                </p>
+
+                <p>
+                    <label>Enrollment Number:</label><br>
+                    <input type="text" name="enrollment" placeholder="Enter enrollment number">
+                </p>
+
+                <p>
+                    <label>Password:</label><br>
+                    <input type="password" name="password" placeholder="Enter password">
+                </p>
+
+                <p>
+                    <label>Date of Birth:</label><br>
+                    <input type="date" name="dob">
+                </p>
+
+                <p>
+                    <label>Gender:</label><br>
+                    <input type="radio" name="gender"> Male
+                    <input type="radio" name="gender"> Female
+                    <input type="radio" name="gender"> Other
+                </p>
+
+            </fieldset>
+
+            <br>
+
+            <fieldset>
+                <legend><h2>Course Details</h2></legend>
+
+                <p>
+                    <label>Select Course:</label><br>
+                    <select name="course">
+                        <option>Select Course</option>
+                        <option>B.Tech</option>
+                        <option>BCA</option>
+                        <option>MCA</option>
+                        <option>MBA</option>
+                    </select>
+                </p>
+
+                <p>
+                    <label>Hobbies:</label><br>
+                    <input type="checkbox"> Reading
+                    <input type="checkbox"> Sports
+                    <input type="checkbox"> Music
+                    <input type="checkbox"> Coding
+                </p>
+
+                <p>
+                    <label>Address:</label><br>
+                    <textarea rows="4" cols="30"
+                        placeholder="Enter your address"></textarea>
+                </p>
+
+            </fieldset>
+
+            <br>
+
+            <p align="center">
+                <input type="submit" value="Register">
+                <input type="reset" value="Reset">
+            </p>
+
+        </form>
+
+    </main>
+
+    <hr>
+
+    <footer>
+        <p align="center">
+            <a href="page.html">Back to Home</a>
+        </p>
+
+        <p align="center">
+            Student Registration Portal &copy; 2026
+        </p>
+    </footer>
+
+</body>
+</html>
