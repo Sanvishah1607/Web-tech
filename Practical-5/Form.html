@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Registration Form</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #dceee8, #f5f9f7);
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            width: 450px;
+            margin: auto;
+            padding: 30px;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        h2 {
+            text-align: center;
+            color: #176b4d;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-top: 12px;
+            color: #333;
+            font-weight: bold;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="password"],
+        select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 6px;
+            box-sizing: border-box;
+            border: 1px solid #b8c9c2;
+            border-radius: 6px;
+            outline: none;
+        }
+
+        input:focus,
+        select:focus {
+            border-color: #176b4d;
+            box-shadow: 0 0 4px rgba(23, 107, 77, 0.3);
+        }
+
+        /* Password box */
+        .password-box {
+            position: relative;
+        }
+
+        .password-box input {
+            padding-right: 70px;
+        }
+
+        .show-btn {
+            position: absolute;
+            right: 8px;
+            top: 6px;
+            border: none;
+            background: none;
+            color: #176b4d;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .gender {
+            margin-top: 8px;
+            color: #444;
+        }
+
+        .gender input {
+            margin-left: 10px;
+        }
+
+        .terms {
+            margin-top: 18px;
+            font-weight: normal;
+        }
+
+        .terms input {
+            width: auto;
+            margin-right: 5px;
+        }
+
+        .error {
+            display: block;
+            color: #d9534f;
+            font-size: 13px;
+            margin-top: 4px;
+        }
+
+        button[type="submit"] {
+            width: 100%;
+            padding: 11px;
+            margin-top: 22px;
+            background-color: #176b4d;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button[type="submit"]:hover {
+            background-color: #12553d;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Student Registration Form</h2>
+
+    <form id="registrationForm">
+
+        <label>Name:</label>
+        <input type="text" id="name" placeholder="Enter your name">
+        <span class="error" id="nameError"></span>
+
+        <label>Email:</label>
+        <input type="email" id="email" placeholder="Enter your email">
+        <span class="error" id="emailError"></span>
+
+        <label>Mobile Number:</label>
+        <input type="tel" id="mobile" placeholder="Enter 10 digit number">
+        <span class="error" id="mobileError"></span>
+
+        <label>Password:</label>
+        <div class="password-box">
+            <input type="password" id="password" placeholder="Enter password">
+            <button type="button" class="show-btn"
+                    onclick="showPassword('password', this)">
+                Show
+            </button>
+        </div>
+        <span class="error" id="passwordError"></span>
+
+        <label>Confirm Password:</label>
+        <div class="password-box">
+            <input type="password" id="confirmPassword" placeholder="Confirm password">
+            <button type="button" class="show-btn"
+                    onclick="showPassword('confirmPassword', this)">
+                Show
+            </button>
+        </div>
+        <span class="error" id="confirmPasswordError"></span>
+
+        <label>Course:</label>
+        <select id="course">
+            <option value="">Select Course</option>
+            <option>Computer Engineering</option>
+            <option>Information Technology</option>
+            <option>Computer Science</option>
+            <option>AI & ML</option>
+        </select>
+        <span class="error" id="courseError"></span>
+
+        <label>Year:</label>
+        <select id="year">
+            <option value="">Select Year</option>
+            <option>First Year</option>
+            <option>Second Year</option>
+            <option>Third Year</option>
+            <option>Fourth Year</option>
+        </select>
+        <span class="error" id="yearError"></span>
+
+        <label>Gender:</label>
+
+        <div class="gender">
+            <input type="radio" name="gender" value="Male"> Male
+            <input type="radio" name="gender" value="Female"> Female
+            <input type="radio" name="gender" value="Other"> Other
+        </div>
+
+        <span class="error" id="genderError"></span>
+
+        <label class="terms">
+            <input type="checkbox" id="terms">
+            I accept Terms and Conditions
+        </label>
+
+        <span class="error" id="termsError"></span>
+
+        <button type="submit">Register</button>
+
+    </form>
+</div>
+
+
+<script>
+
+    // Show / Hide Password
+    function showPassword(id, button) {
+
+        let password = document.getElementById(id);
+
+        if (password.type === "password") {
+            password.type = "text";
+            button.innerHTML = "Hide";
+        } else {
+            password.type = "password";
+            button.innerHTML = "Show";
+        }
+    }
+
+
+    // Form Validation
+    document.getElementById("registrationForm").addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        let name = document.getElementById("name").value.trim();
+        let email = document.getElementById("email").value.trim();
+        let mobile = document.getElementById("mobile").value.trim();
+        let password = document.getElementById("password").value;
+        let confirmPassword = document.getElementById("confirmPassword").value;
+        let course = document.getElementById("course").value;
+        let year = document.getElementById("year").value;
+        let gender = document.querySelector('input[name="gender"]:checked');
+        let terms = document.getElementById("terms").checked;
+
+        // Regular Expressions
+        let nameRegex = /^[A-Za-z ]{2,30}$/;
+        let emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        let mobileRegex = /^[6-9][0-9]{9}$/;
+        let passwordRegex = /^(?=.*[A-Za-z])(?=.*[0-9]).{8,}$/;
+
+        // Clear errors
+        document.querySelectorAll(".error").forEach(function(error) {
+            error.innerHTML = "";
+        });
+
+        let valid = true;
+
+        // Name
+        if (!nameRegex.test(name)) {
+            document.getElementById("nameError").innerHTML =
+                "Enter a valid name.";
+            valid = false;
+        }
+
+        // Email
+        if (!emailRegex.test(email)) {
+            document.getElementById("emailError").innerHTML =
+                "Enter a valid email address.";
+            valid = false;
+        }
+
+        // Mobile
+        if (!mobileRegex.test(mobile)) {
+            document.getElementById("mobileError").innerHTML =
+                "Enter a valid 10-digit mobile number.";
+            valid = false;
+        }
+
+        // Password
+        if (!passwordRegex.test(password)) {
+            document.getElementById("passwordError").innerHTML =
+                "Password must be 8+ characters with letters and numbers.";
+            valid = false;
+        }
+
+        // Confirm Password
+        if (password !== confirmPassword) {
+            document.getElementById("confirmPasswordError").innerHTML =
+                "Passwords do not match.";
+            valid = false;
+        }
+
+        // Course
+        if (course === "") {
+            document.getElementById("courseError").innerHTML =
+                "Please select a course.";
+            valid = false;
+        }
+
+        // Year
+        if (year === "") {
+            document.getElementById("yearError").innerHTML =
+                "Please select your year.";
+            valid = false;
+        }
+
+        // Gender
+        if (!gender) {
+            document.getElementById("genderError").innerHTML =
+                "Please select your gender.";
+            valid = false;
+        }
+
+        // Terms
+        if (!terms) {
+            document.getElementById("termsError").innerHTML =
+                "Please accept the terms and conditions.";
+            valid = false;
+        }
+
+        // Success
+        if (valid) {
+            alert("Registration Successful!");
+            document.getElementById("registrationForm").reset();
+        }
+
+    });
+
+</script>
+
+</body>
+</html>
